@@ -210,15 +210,8 @@ public class SystemUiProxy implements ISystemUiProxy, NavHandle {
         }
     }
 
-    @Override
     public void onKeyEvent(int keycode) {
-        if (mSystemUiProxy != null) {
-            try {
-                mSystemUiProxy.onKeyEvent(keycode);
-            } catch (RemoteException e) {
-                Log.w(TAG, "Failed call onKeyEvent", e);
-            }
-        }
+        // Not supported by LOS-UL frameworks
     }
 
     @Override

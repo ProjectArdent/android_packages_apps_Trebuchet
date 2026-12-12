@@ -83,8 +83,6 @@ public class QuickstepProcessInitializer extends MainProcessInitializer {
         // Get the allowed mime types from the resources.
         Set<String> allowedMimeTypes = Set.of(context.getResources().getStringArray(
                 R.array.allowed_image_mime_types));
-        ImageDecoder.setDefaultProcessListener(
-                new LauncherProcessImageListener(maxMemoryBytes, allowedMimeTypes));
     }
 
 }
