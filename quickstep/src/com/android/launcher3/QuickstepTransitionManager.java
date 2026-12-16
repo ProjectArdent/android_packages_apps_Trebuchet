@@ -154,6 +154,7 @@ import com.android.quickstep.util.SurfaceTransaction;
 import com.android.quickstep.util.SurfaceTransaction.SurfaceProperties;
 import com.android.quickstep.util.SurfaceTransactionApplier;
 import com.android.quickstep.util.TaskRestartedDuringLaunchListener;
+import com.android.quickstep.util.ArdentUnlockAnim;
 import com.android.quickstep.util.WorkspaceRevealAnim;
 import com.android.quickstep.views.FloatingWidgetView;
 import com.android.quickstep.views.RecentsView;
@@ -1698,7 +1699,12 @@ public class QuickstepTransitionManager implements OnDeviceProfileChangeListener
                     }
                 });
             } else if (playWorkspaceReveal) {
+                if (fromUnlock && !mDeviceProfile.isVerticalBarLayout()) {
+                    // ArdentOS: zoom-settle unlock
+                    anim.play(new ArdentUnlockAnim(mLauncher).getAnimators());
+                } else {
                     anim.play(new WorkspaceRevealAnim(mLauncher, false).getAnimators());
+                }
             }
         }
 

@@ -166,6 +166,7 @@ import com.android.launcher3.widget.LauncherWidgetHolder;
 import com.android.quickstep.OverviewCommandHelper;
 import com.android.quickstep.RecentsModel;
 import com.android.quickstep.SystemUiProxy;
+import com.android.quickstep.util.ArdentUnlockController;
 import com.android.quickstep.TaskUtils;
 import com.android.quickstep.TouchInteractionService.TISBinder;
 import com.android.quickstep.util.AsyncClockEventDelegate;
@@ -262,6 +263,9 @@ public class QuickstepLauncher extends Launcher {
         mActionsView = findViewById(R.id.overview_actions_view);
         RecentsView overviewPanel = getOverviewPanel();
         SystemUiProxy systemUiProxy = SystemUiProxy.INSTANCE.get(this);
+        // ArdentOS: let System UI hand the unlock animation to the launcher
+        systemUiProxy.setLauncherUnlockAnimationController(
+                getComponentName().getClassName(), new ArdentUnlockController(this));
         mSplitSelectStateController =
                 new SplitSelectStateController(this, mHandler, getStateManager(),
                         getDepthController(), getStatsLogManager(),
@@ -518,6 +522,7 @@ public class QuickstepLauncher extends Launcher {
 
     @Override
     public void onDestroy() {
+        SystemUiProxy.INSTANCE.get(this).setLauncherUnlockAnimationController(null, null);
         if (mAppTransitionManager != null) {
             mAppTransitionManager.onActivityDestroyed();
         }
